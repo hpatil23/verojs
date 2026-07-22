@@ -61,8 +61,18 @@ or test anything in this repo -- everything runs in a plain browser.
 
 ## Releasing (maintainers)
 
-Publishing to npm under the `@verojs` scope requires an npm organization
-named `verojs` and an `NPM_TOKEN` repository secret with publish rights --
-this is a one-time manual setup step outside of this repo. Once configured,
-merges to `main` with pending changesets are handled automatically by
-`.github/workflows/release.yml`.
+Once a changeset is merged to `main`, `.github/workflows/release.yml`
+automatically versions, builds, and publishes updated `@verojs/*` packages.
+
+**One-time manual setup required before publishing works** (tracked in
+[#1](https://github.com/hpatil23/verojs/issues/1)):
+
+- [ ] Create the npm Org `verojs` at https://www.npmjs.com/org/create to
+      claim the `@verojs` scope.
+- [ ] Generate an npm Automation token with publish rights and add it as a
+      repository secret named `NPM_TOKEN` (Settings -> Secrets and
+      variables -> Actions -> New repository secret).
+
+Until both are done, the release workflow will version/build correctly via
+Changesets but fail at the final `npm publish` step -- everything else
+(CI, tests, GitHub Pages demo deploy) works without any manual setup.
