@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>verojs playground</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>verojs</h1>
+      <p>
+        Open-source, framework-agnostic Web Components for KPIs, charts, and live theming.
+        Tweak the settings panel below and watch every component update instantly.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="components">
+        <div class="kpi-row" id="kpi-row"></div>
+        <vero-bar-chart id="bar-chart" chart-title="Monthly signups"></vero-bar-chart>
+      </section>
+
+      <aside class="sidebar">
+        <vero-settings-panel></vero-settings-panel>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

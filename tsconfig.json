@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/kpi-box" },
+    { "path": "packages/chart-bar" },
+    { "path": "packages/settings-panel" }
+  ]
+}

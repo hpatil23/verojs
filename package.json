@@ -1,0 +1,41 @@
+{
+  "name": "verojs-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "verojs -- open source, framework-agnostic Web Components for KPIs, charts, and live theming",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspace=apps/playground",
+    "test": "npm run test --workspaces --if-present",
+    "test:components": "web-test-runner",
+    "test:all": "npm run test && npm run test:components",
+    "lint": "eslint . --ext .ts,.js",
+    "format": "prettier --write .",
+    "typecheck": "tsc -b && tsc --noEmit -p apps/playground",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.10",
+    "@open-wc/testing": "^4.0.0",
+    "@types/mocha": "^10.0.9",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "@web/dev-server-esbuild": "^1.0.4",
+    "@web/test-runner": "^0.19.0",
+    "@web/test-runner-playwright": "^0.11.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
